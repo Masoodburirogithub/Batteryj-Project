@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batterij LeasePlan - Voordelig een thuisbatterij met wel 50 % voordeel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png" href="metaLogo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.9/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.9/vfs_fonts.js"></script>
+    <style>
+        /* preserving all original styles – no changes, only extra cards */
+        body {
+            font-family: 'Geist', system-ui, -apple-system, sans-serif;
+            font-weight: 400;
+            font-variation-settings: 'wght' 400;
+        }
+        
+        .font-thin { font-weight: 100; font-variation-settings: 'wght' 100; }
+        .font-extralight { font-weight: 200; font-variation-settings: 'wght' 200; }
+        .font-light { font-weight: 300; font-variation-settings: 'wght' 300; }
+        .font-normal { font-weight: 400; font-variation-settings: 'wght' 400; }
+        .font-medium { font-weight: 500; font-variation-settings: 'wght' 500; }
+        .font-semibold { font-weight: 600; font-variation-settings: 'wght' 600; }
+        .font-bold { font-weight: 700; font-variation-settings: 'wght' 700; }
+        .font-extrabold { font-weight: 800; font-variation-settings: 'wght' 800; }
+        .font-black { font-weight: 900; font-variation-settings: 'wght' 900; }
+
+      
+
+        .geist-tight { letter-spacing: -0.02em; }
+        .geist-normal { letter-spacing: -0.01em; }
+        .geist-wide { letter-spacing: 0.01em; }
+
+      
+    </style>
+</head>
+<body class="text-white w-full overflow-x-hidden">
+
+    <!-- Calculator Bar - UPDATED WITH CALCULATOR LOGIC -->
+<section class="flex items-center justify-center px-4 sm:px-6 lg:px-8 -mt-[70px] mb-[30px] w-full">
+    <div id="blpTool" class="flex flex-wrap items-stretch bg-[#083b3f] rounded-xl shadow-2xl gap-4 p-5 shadow-black/20 w-full max-w-[1350px] mx-auto">
+        <!-- Aankoopprijs -->
+        <div class="flex-1 min-w-[280px] sm:min-w-[300px] p-3 border border-white/12 rounded-lg text-[#eaf6f6]" style="background: linear-gradient(180deg, #29B9BF 0%, #135659 100%);">
+            <div class="font-semibold text-lg sm:text-xl mb-1.5 text-white">Aankoopprijs thuisbatterij</div>
+            <div class="flex items-center gap-2 bg-black/12 border border-white/12 rounded-lg p-2 mb-1.5">
+                <span class="font-extrabold text-[#eaf6f6] whitespace-nowrap">€</span>
+                <input class="w-full bg-transparent border-none outline-none text-white font-black text-base sm:text-lg" 
+                       type="number" min="2500" max="15000" step="100" value="7500" data-bind="priceInput">
+            </div>
+            <input class="w-full h-1 rounded-full appearance-none [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#fff] [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:shadow-lg [&::-webkit-slider-thumb]:shadow-black"
+                   type="range" min="2500" max="15000" step="100" value="7500" data-bind="price">
+        </div>
+
+        <!-- Looptijd -->
+        <div class="flex-1 min-w-[280px] sm:min-w-[300px] p-3 border border-white/12 rounded-lg text-[#eaf6f6]" style="background: linear-gradient(180deg, #29B9BF 0%, #135659 100%);">
+            <div class="font-semibold text-lg sm:text-xl mb-1.5 text-white">Looptijd lease</div>
+            <div class="flex items-center gap-2 bg-black/12 border border-white/12 rounded-lg p-2 mb-1.5">
+                <input class="w-full bg-transparent border-none outline-none text-white font-black text-base sm:text-lg" 
+                       type="number" min="12" max="72" step="1" value="48" data-bind="termInput">
+                <span class="font-extrabold text-[#eaf6f6] whitespace-nowrap">maanden</span>
+            </div>
+            <input class="w-full h-1 rounded-full appearance-none [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#fff] [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:shadow-lg [&::-webkit-slider-thumb]:shadow-black"
+                   type="range" min="12" max="72" step="1" value="48" data-bind="term">
+        </div>
+
+        <!-- Bruto loon - Updated max from 200000 to 1200000 per client requirement -->
+        <div class="flex-1 min-w-[280px] sm:min-w-[300px] p-3 border border-white/12 rounded-lg text-[#eaf6f6]" style="background: linear-gradient(180deg, #29B9BF 0%, #135659 100%);">
+            <div class="font-semibold text-lg sm:text-xl mb-1.5 text-white">Bruto jaarloon</div>
+            <div class="flex items-center gap-2 bg-black/12 border border-white/12 rounded-lg p-2 mb-1.5">
+                <span class="font-extrabold text-[#eaf6f6] whitespace-nowrap">€</span>
+                <input class="w-full bg-transparent border-none outline-none text-white font-black text-base sm:text-lg" 
+                       type="number" min="20000" max="120000" step="1000" value="50000" data-bind="salaryInput">
+            </div>
+            <input class="w-full h-1 rounded-full appearance-none [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#fff] [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:shadow-lg [&::-webkit-slider-thumb]:shadow-black"
+                   type="range" min="20000" max="120000" step="1000" value="50000" data-bind="salary">
+        </div>
+
+        <!-- Resultaat -->
+        <div class="flex-[0_0_260px] min-w-[240px] sm:min-w-[260px] p-3 border-l-2 border-white/18 text-white flex flex-col justify-between">
+            <div class="font-semibold text-white text-lg sm:text-xl leading-tight">Jouw geschatte<br>maandbedrag</div>
+            <div class="font-black text-xl sm:text-2xl my-1.5" data-bind="monthlyText">€ 0,00</div>
+            <div class="flex gap-2">
+                <button class="w-full px-2.5 py-2 rounded-lg border border-white/28 bg-transparent text-white font-extrabold cursor-pointer hover:bg-white/8 text-sm sm:text-base" 
+                        type="button" data-bind="toggle">Zie alles</button>
+                <button class="w-full px-2.5 py-2 rounded-lg border border-white/28 bg-transparent text-white font-extrabold cursor-pointer hover:bg-white/8 text-sm sm:text-base" 
+                        type="button" id="blpDownloadPdf">PDF</button>
+            </div>
+        </div>
+
+        <!-- Details -->
+        <div class="hidden w-full mt-2 bg-white/6 border border-white/12 rounded-lg p-2.5 text-[#eaf6f6]" data-bind="details">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-2">
+                <div class="bg-black/12 border border-white/10 rounded-lg p-2.5">
+                    <div class="text-xs opacity-85 mb-1">Bruto lease p/m</div>
+                    <div class="text-sm font-black" data-bind="grossMonthlyText">€ 0,00</div>
+                </div>
+                <div class="bg-black/12 border border-white/10 rounded-lg p-2.5">
+                    <div class="text-xs opacity-85 mb-1">Marginaal IB-%</div>
+                    <div class="text-sm font-black" data-bind="ibRateText">0%</div>
+                </div>
+                <div class="bg-black/12 border border-white/10 rounded-lg p-2.5">
+                    <div class="text-xs opacity-85 mb-1">Netto-effect p/m</div>
+                    <div class="text-sm font-black" data-bind="netEffectText">€ 0,00</div>
+                </div>
+                <div class="bg-black/12 border border-white/10 rounded-lg p-2.5">
+                    <div class="text-xs opacity-85 mb-1">Termijn</div>
+                    <div class="text-sm font-black" data-bind="termOnlyText">0</div>
+                </div>
+                <div class="bg-black/12 border border-white/10 rounded-lg p-2.5">
+                    <div class="text-xs opacity-85 mb-1">Totaal betaald</div>
+                    <div class="text-sm font-black" data-bind="totalPaidText">€ 0,00</div>
+                </div>
+                <div class="bg-black/12 border border-white/10 rounded-lg p-2.5">
+                    <div class="text-xs opacity-85 mb-1">Totale rente</div>
+                    <div class="text-sm font-black" data-bind="totalInterestText">€ 0,00</div>
+                </div>
+                <div class="bg-black/12 border border-white/10 rounded-lg p-2.5">
+                    <div class="text-xs opacity-85 mb-1">Aankoopprijs</div>
+                    <div class="text-sm font-black" data-bind="priceOnlyText">€ 0,00</div>
+                </div>
+                <div class="bg-black/12 border border-white/10 rounded-lg p-2.5">
+                    <div class="text-xs opacity-85 mb-1">Bruto jaarloon</div>
+                    <div class="text-sm font-black" data-bind="salaryOnlyText">€ 0,00</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <script>
+
+        // ========== ORIGINELE CALCULATOR (blijft ongemoeid) ==========
+        (function(){
+            const root = document.getElementById('blpTool'); 
+            if(!root) return;
+            const q = s => root.querySelector(s), qa = s => [...root.querySelectorAll(s)];
+            const eur = n => new Intl.NumberFormat('nl-NL', {style: 'currency', currency: 'EUR'}).format(n);
+            const price = q('[data-bind="price"]'), term = q('[data-bind="term"]'), salary = q('[data-bind="salary"]');
+            const priceI = q('[data-bind="priceInput"]'), termI = q('[data-bind="termInput"]'), salaryI = q('[data-bind="salaryInput"]');
+            const monthly = q('[data-bind="monthlyText"]'), grossM = q('[data-bind="grossMonthlyText"]'),
+                  ibT = q('[data-bind="ibRateText"]'), netE = q('[data-bind="netEffectText"]'),
+                  tOnly = q('[data-bind="termOnlyText"]'), tPaid = q('[data-bind="totalPaidText"]'),
+                  tInt = q('[data-bind="totalInterestText"]'), pOnly = q('[data-bind="priceOnlyText"]'),
+                  sOnly = q('[data-bind="salaryOnlyText"]');
+            const details = q('[data-bind="details"]'), toggle = q('[data-bind="toggle"]');
+            const APR = 0.075;
+            const IB = [{u: 38883, r: 0.357},{u: 78426, r: 0.3756},{u: 1/0, r: 0.495}];
+            const ib = s => IB.find(b => s <= b.u).r;
+            const ann = (P, n, a) => { const r = a / 12; return r ? P * (r / (1 - Math.pow(1 + r, -n))) : P / n; };
+            const clamp = (v, min, max) => Math.min(max, Math.max(min, Number(v) || min));
+            const paint = i => { const p = ((i.value - i.min) / (i.max - i.min)) * 100; i.style.background = `linear-gradient(90deg, #2bb9be ${p}%, rgba(255,255,255,0.22) ${p}%)`; };
+            function recalc() {
+                const P = +price.value, n = +term.value, s = +salary.value;
+                const g = ann(P, n, APR), rate = ib(s), net = g * (1 - rate);
+                monthly.textContent = eur(net).replace('€', '€ ');
+                grossM.textContent = eur(g).replace('€', '€ ');
+                ibT.textContent = (rate * 100).toFixed(2).replace('.', ',') + '%';
+                netE.textContent = eur(net).replace('€', '€ ');
+                tOnly.textContent = n;
+                tPaid.textContent = eur(g * n).replace('€', '€ ');
+                tInt.textContent = eur(g * n - P).replace('€', '€ ');
+                pOnly.textContent = eur(P).replace('€', '€ ');
+                sOnly.textContent = eur(s).replace('€', '€ ').replace(',00', '');
+                [price, term, salary].forEach(paint);
+            }
+            function syncS() { priceI.value = price.value; termI.value = term.value; salaryI.value = salary.value; recalc(); }
+            function syncI() { 
+                price.value = priceI.value = clamp(priceI.value, price.min, price.max);
+                term.value = termI.value = clamp(termI.value, term.min, term.max);
+                salary.value = salaryI.value = clamp(salaryI.value, salary.min, salary.max);
+                recalc();
+            }
+            if(toggle) toggle.onclick = () => details.classList.toggle('hidden');
+            qa('input[type="range"]').forEach(i => i.addEventListener('input', syncS));
+            [priceI, termI, salaryI].forEach(i => i && i.addEventListener('input', syncI));
+            [priceI, termI, salaryI].forEach(i => i && i.addEventListener('change', syncI));
+            if(document.getElementById('blpDownloadPdf')) {
+                document.getElementById('blpDownloadPdf').onclick = () => {
+                    pdfMake.createPdf({ content: [ { text: 'Batterij LeasePlan – Berekening', style: 'h' }, { text: 'Indicatief, geen rechten.\n\n' }, { table: { widths: ['*', 'auto'], body: [ ['Aankoopprijs', pOnly ? pOnly.textContent : ''], ['Looptijd', tOnly ? tOnly.textContent + ' mnd' : ''], ['Bruto jaarloon', sOnly ? sOnly.textContent : ''], ['Bruto lease p/m', grossM ? grossM.textContent : ''], ['Netto maandbedrag', netE ? netE.textContent : ''] ] }, layout: 'lightHorizontalLines' } ], styles: { h: { fontSize: 18, bold: true } } }).download('BLP-berekening.pdf');
+                };
+            }
+            syncS();
+        })();
+
+
+      
+    </script>
+    <!-- Calculator placeholder – intact (geen foutmelding) -->
+    <div id="blpTool" style="display: none;"></div>
+</body>
+</html>
+
+
+

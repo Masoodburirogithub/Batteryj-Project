@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Installateur-aanmelden - Batterij LeasePlan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png" href="metaLogo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#1a3d42',
+                        'secondary': '#0d1e21',
+                        'accent': '#31bac0',
+                        'accent-dark': '#1a6d71',
+                        'accent-light': '#35b3b9',
+                        'dark-bg': '#162B32',
+                        'dark-text': '#1a363f',
+                        'footer-bg': '#0a3d45',
+                        'footer-dark': '#051a1d',
+                        'newsletter-bg': '#1c5e69',
+                        'card-teal': '#26b1b1',
+                        'border-teal': '#36d1d1',
+                        'bg-color': '#0d2b33',
+                    },
+                    backgroundImage: {
+                        'grid-pattern': `
+                            linear-gradient(#1a3d42 1px, transparent 1px),
+                            linear-gradient(90deg, #1a3d42 1px, transparent 1px),
+                            radial-gradient(circle at top right, #1a3d42, #0d1e21)
+                        `,
+                        'features-gradient': 'radial-gradient(circle at center, #1a4d4d 0%, #082424 100%)',
+                        'footer-gradient': 'linear-gradient(180deg, #0a3d45 0%, #051a1d 100%)',
+                        'newsletter-gradient': 'linear-gradient(135deg, #1c5e69 0%, #0a3d45 100%)',
+                        'calc-gradient': 'linear-gradient(180deg, #35b3b9 0%, #1a6d71 100%)',
+                        'grid-effect': 'linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px)',
+                    },
+                    fontFamily: {
+                        'geist': ['Geist', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    backgroundSize: {
+                        'grid': '100px 100px, 100px 100px, cover',
+                        'grid-effect': '40px 40px',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Add Geist font variable classes */
+        .font-thin { font-weight: 100; font-variation-settings: 'wght' 100; }
+        .font-extralight { font-weight: 200; font-variation-settings: 'wght' 200; }
+        .font-light { font-weight: 300; font-variation-settings: 'wght' 300; }
+        .font-normal { font-weight: 400; font-variation-settings: 'wght' 400; }
+        .font-medium { font-weight: 500; font-variation-settings: 'wght' 500; }
+        .font-semibold { font-weight: 600; font-variation-settings: 'wght' 600; }
+        .font-bold { font-weight: 700; font-variation-settings: 'wght' 700; }
+        .font-extrabold { font-weight: 800; font-variation-settings: 'wght' 800; }
+        .font-black { font-weight: 900; font-variation-settings: 'wght' 900; }
+
+        .geist-tight { letter-spacing: -0.02em; }
+        .geist-normal { letter-spacing: -0.01em; }
+        .geist-wide { letter-spacing: 0.01em; }
+
+        body {
+            font-family: 'Geist', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+        }
+        
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+            outline: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #1a363f;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid #31bac0;
+        }
+        
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: #1a363f;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid #31bac0;
+        }
+        
+        .footer-background {
+            background: linear-gradient(180deg, #0a3d45 0%, #051a1d 100%);
+        }
+        .newsletter-background {
+            background: linear-gradient(135deg, #1c5e69 0%, #0a3d45 100%);
+        }
+
+        .grid-background {
+            background: 
+                linear-gradient(#FFFFFF0F 0.1px, transparent 3px),
+                linear-gradient(90deg, #FFFFFF0F 0.1px, transparent 3px),
+                linear-gradient(180deg, #18323c, #1d5c64);
+            background-size: 110px 110px, 110px 110px, cover;
+        }
+
+        /* Desktop dropdown styles */
+        .dropdown {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #18323C;
+            backdrop-filter: blur(2px);
+            color: white;
+            min-width: 180px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 7px;
+            padding: 1px 0;
+            z-index: 50;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .dropdown-content::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 20px;
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 8px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(2px);
+            z-index: 51;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 10px 10px;
+            text-decoration: none;
+            color: white;
+            font-weight: 300;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-content a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #26c2bc;
+            border-left: 3px solid #26c2bc;
+            padding-left: 13px;
+        }
+
+        @media (min-width: 1024px) {
+            .dropdown:hover .dropdown-content {
+                display: block;
+            }
+            
+            .dropdown:hover > a {
+                position: relative;
+            }
+            
+            .dropdown:hover .dropdown-content {
+                border-top: 2px solid #26c2bc;
+            }
+            
+            .dropdown:hover > a {
+                color: #26c2bc;
+            }
+        }
+
+        .dropdown-arrow {
+            display: inline-block;
+            margin-left: 4px;
+            font-size: 0.8em;
+        }
+
+        /* Mobile specific styles */
+        @media (max-width: 1023px) {
+            .mobile-menu {
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease-out;
+            }
+            
+            .mobile-menu.open {
+                max-height: 1000px;
+                transition: max-height 0.5s ease-in;
+            }
+            
+            /* Separate container for dropdown toggle */
+            .mobile-dropdown-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                width: 100%;
+            }
+            
+            .mobile-dropdown-link {
+                flex: 1;
+                padding: 8px 0;
+                color: white;
+                text-decoration: none;
+            }
+            
+            .mobile-dropdown-link:hover {
+                color: #26c2bc;
+            }
+            
+            .mobile-dropdown-toggle {
+                padding: 8px 12px;
+                color: white;
+                cursor: pointer;
+                font-size: 1.2rem;
+                transition: transform 0.2s;
+                user-select: none;
+            }
+            
+            .mobile-dropdown.active .mobile-dropdown-toggle {
+                transform: rotate(45deg);
+                color: #26c2bc;
+            }
+            
+            .mobile-dropdown-content {
+                display: none;
+                padding-left: 20px;
+                margin-top: 8px;
+                margin-bottom: 8px;
+                border-left: 2px solid rgba(255,255,255,0.1);
+            }
+            
+            .mobile-dropdown.active .mobile-dropdown-content {
+                display: block;
+            }
+            
+            .mobile-dropdown-content a {
+                display: block;
+                padding: 10px 0;
+                color: rgba(255,255,255,0.9);
+                text-decoration: none;
+                font-size: 0.95rem;
+            }
+            
+            .mobile-dropdown-content a:hover {
+                color: #26c2bc;
+            }
+            
+            .mobile-menu-item {
+                padding: 8px 0;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+            
+            .mobile-menu-item:last-child {
+                border-bottom: none;
+            }
+            
+            .mobile-menu-link {
+                display: block;
+                padding: 8px 0;
+                color: white;
+                text-decoration: none;
+            }
+            
+            .mobile-menu-link:hover {
+                color: #26c2bc;
+            }
+        }
+
+        /* Modal styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            color: #12282f;
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 400px;
+            text-align: center;
+        }
+        
+        .img-placeholder {
+            background: linear-gradient(135deg, #26c2bc 0%, #1a8a86 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .logo-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        /* ===== STICKY HEADER STYLES (ADDED) ===== */
+        /* Makes the header sticky on all screens */
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 999; /* Ensures it stays above other content */
+            background: inherit; /* Inherits the background from parent/grid-background */
+            width: 100%;
+        }
+        
+        /* Because the header is inside .grid-background, we make the section containing header sticky */
+        /* Alternative: make the header itself sticky within a wrapper - easier: move header outside hero? 
+           But we want minimal changes. We'll wrap the header in its own sticky container without breaking layout */
+        .header-sticky-wrapper {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            width: 100%;
+            background: #0d2b33; /* fallback color that matches grid-background start */
+            background-image: inherit; /* try to keep the grid effect if possible, but may not be critical */
+            border-bottom: 1px solid rgba(255,255,255,0.1); /* slight separation for sticky effect */
+        }
+        
+        /* Ensure the original header padding and layout are untouched, just moved inside wrapper */
+        /* We will insert a wrapper div before header inside the hero section */
+        
+        /* Fix for mobile menu appearing above other content */
+        #mobile-menu {
+            position: relative;
+            z-index: 1000;
+        }
+        
+        /* Overlay fix for dropdowns */
+        .dropdown-content {
+            z-index: 1001;
+        }
+    </style>
+</head>
+<body class="text-white font-geist font-normal geist-normal">
+    <!-- Header Section (with sticky wrapper) -->
+    <section class="min-h-screen pb-16 lg:pb-22 grid-background hero-section">
+        <!-- ===== STICKY HEADER WRAPPER ADDED ===== -->
+        <div class="header-sticky-wrapper" style="background: #18323c; background-image: linear-gradient(#FFFFFF0F 0.1px, transparent 3px), linear-gradient(90deg, #FFFFFF0F 0.1px, transparent 3px), linear-gradient(180deg, #18323c, #1d5c64); background-size: 110px 110px, 110px 110px, cover;">
+            <!-- Original header code - unchanged, except we keep it inside sticky wrapper -->
+            <header class="flex flex-col lg:flex-row lg:items-center lg:gap-[10px] px-[20px] sm:px-[30px] lg:px-[50px] pt-[30px] sm:pt-[30px] lg:pt-[30px] pb-[15px] lg:pb-[20px] lg:py-[32px]">
+                <!-- Logo and Mobile Toggle -->
+                <div class="flex items-center justify-between w-full lg:w-auto mb-6 lg:mb-0">
+                    <!-- Logo -->
+                    <div class="flex items-center gap-[1px]">
+                        <div class="flex items-center gap-[1px]">
+                            <a href="index.html" class="block">
+                                <div class="logo-placeholder w-[120px] sm:w-[135px] h-[45px] sm:h-[55px] rounded-[4px]">
+                                    <img src="logo.png" class="w-full h-full object-cover" alt="Batterij LeasePlan Logo">
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Mobile Menu Toggle Button -->
+                    <button id="mobile-menu-toggle" class="lg:hidden text-white text-2xl p-2 rounded-md hover:bg-white/10 transition-colors">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+                
+                <!-- Desktop Navigation - Exactly as original, unchanged -->
+                <nav class="hidden lg:block bg-white/5 backdrop-blur-[2px] border border-white/20 rounded-md px-[15px] sm:px-[20px] lg:px-[50px] py-[10px] sm:py-[8px] lg:py-[6px] w-full lg:w-auto">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-[10px]">
+                        <ul class="flex flex-col sm:flex-row flex-wrap gap-2 sm:gap-3 lg:gap-[20px] font-extralight text-[1rem] sm:text-[1.1rem] lg:text-[1.18rem] mb-4 lg:mb-0">
+                            <li class="hover:opacity-100 cursor-pointer py-2 sm:py-1 geist-normal hover:font-medium">
+                                <a href="index.html" class="inline-block hover:text-[#26c2bc] text-[#26c2bc] opacity-100 font-semibold">Thuis</a>
+                            </li>
+                            <li class="dropdown hover:opacity-100 cursor-pointer py-2 sm:py-1 geist-normal relative hover:font-medium">
+                                <a href="voor-werknemers.html" class="inline-block group-hover:text-[#26c2bc] group-hover:font-medium">
+                                    Voor werknemers<span class="dropdown-arrow">+</span>
+                                </a>
+                                <div class="dropdown-content">
+                                    <a href="voordeel-berekenen.html">Voordeel berekenen</a>
+                                </div>
+                            </li>
+                            <li class="dropdown hover:opacity-100 cursor-pointer py-2 sm:py-1 geist-normal relative hover:font-medium">
+                                <a href="voor-werkgevers.html" class="inline-block group-hover:text-[#26c2bc] group-hover:font-medium">
+                                    Voor werkgevers<span class="dropdown-arrow">+</span>
+                                </a>
+                                <div class="dropdown-content">
+                                    <a href="rekenpagina-werkgevers.html">rekenpagina werkgevers</a>
+                                </div>
+                            </li>
+                            <li class="hover:opacity-100 cursor-pointer py-2 sm:py-1 geist-normal hover:font-medium">
+                                <a href="onze-installateurs.html" class="inline-block hover:text-[#26c2bc]">Onze Installateurs</a>
+                            </li>
+                            <li class="dropdown hover:opacity-100 cursor-pointer py-2 sm:py-1 geist-normal relative hover:font-medium">
+                                <a href="#" class="inline-block group-hover:text-[#26c2bc] group-hover:font-medium">
+                                    Aanmelden<span class="dropdown-arrow">+</span>
+                                </a>
+                                <div class="dropdown-content">
+                                    <a href="Werknemer-aanmelden.html">Werknemer aanmelden</a>
+                                    <a href="Installateur-aanmelden.html">Installateur aanmelden</a>
+                                </div>
+                            </li>
+                            <li class="hover:opacity-100 cursor-pointer py-2 sm:py-1 geist-normal hover:font-medium">
+                                <a href="Blogs.html" class="inline-block hover:text-[#26c2bc]">Blogs</a>
+                            </li>
+                            <li class="dropdown hover:opacity-100 cursor-pointer py-2 sm:py-1 geist-normal relative hover:font-medium">
+                                <a href="over-ons.html" class="inline-block group-hover:text-[#26c2bc] group-hover:font-medium">
+                                    Over ons<span class="dropdown-arrow">+</span>
+                                </a>
+                                <div class="dropdown-content">
+                                    <a href="vacatures.html">Vacatures</a>
+                                </div>
+                            </li>
+                        </ul>
+                        <a href="Contact.html" class="bg-transparent border border-white/20 text-white px-[15px] sm:px-[18px] py-[10px] sm:py-[8px] rounded-[5px] hover:bg-white/10 hover:text-[#26c2bc] hover:font-medium transition-colors self-start sm:self-auto lg:ml-[20px] font-medium geist-normal inline-block w-full sm:w-auto text-center">
+                            Contact
+                        </a>
+                    </div>
+                </nav>
+                
+                <!-- Mobile Navigation - Completely restructured with separate links and toggle buttons -->
+                <nav id="mobile-menu" class="mobile-menu lg:hidden w-full mt-4">
+                    <div class="bg-white/5 backdrop-blur-[2px] border border-white/20 rounded-md px-[15px] py-[20px]">
+                        <ul class="flex flex-col gap-1">
+                            <!-- Home - Simple link -->
+                            <li class="mobile-menu-item">
+                                <a href="index.html" class="mobile-menu-link text-[#26c2bc] font-semibold">Thuis</a>
+                            </li>
+                            
+                            <!-- Voor werknemers - Separate link and toggle -->
+                            <li class="mobile-menu-item mobile-dropdown">
+                                <div class="mobile-dropdown-header">
+                                    <a href="voor-werknemers.html" class="mobile-dropdown-link">Voor werknemers</a>
+                                    <span class="mobile-dropdown-toggle">+</span>
+                                </div>
+                                <div class="mobile-dropdown-content">
+                                    <a href="voordeel-berekenen.html">Voordeel berekenen</a>
+                                </div>
+                            </li>
+                            
+                            <!-- Voor werkgevers - Separate link and toggle -->
+                            <li class="mobile-menu-item mobile-dropdown">
+                                <div class="mobile-dropdown-header">
+                                    <a href="voor-werkgevers.html" class="mobile-dropdown-link">Voor werkgevers</a>
+                                    <span class="mobile-dropdown-toggle">+</span>
+                                </div>
+                                <div class="mobile-dropdown-content">
+                                    <a href="rekenpagina-werkgevers.html">rekenpagina werkgevers</a>
+                                </div>
+                            </li>
+                            
+                            <!-- Onze Installateurs - Simple link -->
+                            <li class="mobile-menu-item">
+                                <a href="onze-installateurs.html" class="mobile-menu-link">Onze Installateurs</a>
+                            </li>
+                            
+                            <!-- Aanmelden - Separate link and toggle -->
+                            <li class="mobile-menu-item mobile-dropdown">
+                                <div class="mobile-dropdown-header">
+                                    <a href="#" class="mobile-dropdown-link">Aanmelden</a>
+                                    <span class="mobile-dropdown-toggle">+</span>
+                                </div>
+                                <div class="mobile-dropdown-content">
+                                    <a href="Werknemer-aanmelden.html">Werknemer aanmelden</a>
+                                    <a href="Installateur-aanmelden.html">Installateur aanmelden</a>
+                                </div>
+                            </li>
+                            
+                            <!-- Blogs - Simple link -->
+                            <li class="mobile-menu-item">
+                                <a href="Blogs.html" class="mobile-menu-link">Blogs</a>
+                            </li>
+                            
+                            <!-- Over ons - Separate link and toggle -->
+                            <li class="mobile-menu-item mobile-dropdown">
+                                <div class="mobile-dropdown-header">
+                                    <a href="over-ons.html" class="mobile-dropdown-link">Over ons</a>
+                                    <span class="mobile-dropdown-toggle">+</span>
+                                </div>
+                                <div class="mobile-dropdown-content">
+                                    <a href="vacatures.html">Vacatures</a>
+                                </div>
+                            </li>
+                            
+                            <!-- Contact - Simple button -->
+                            <li class="mobile-menu-item pt-4">
+                                <a href="Contact.html" class="bg-transparent border border-white/20 text-white px-[18px] py-[12px] rounded-[5px] hover:bg-white/10 hover:text-[#26c2bc] transition-colors w-full text-center inline-block font-medium">
+                                    Contact
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </header>
+        </div> <!-- End sticky wrapper -->
+
+        <!-- Rest of hero section content can go here if needed, but original had only header. We'll keep as is. -->
+        <!-- Since original had no other content in hero section besides header, we can leave it. -->
+        <!-- You can add any hero text later; this preserves original structure. -->
+    </section>
+
+    <script>
+        // Mobile menu functionality - Clean and simple
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileDropdowns = document.querySelectorAll('.mobile-dropdown');
+            
+            // Mobile menu toggle
+            mobileMenuToggle.addEventListener('click', function(e) {
+                e.stopPropagation();
+                mobileMenu.classList.toggle('open');
+                const icon = this.querySelector('i');
+                if (mobileMenu.classList.contains('open')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                    // Close all dropdowns when closing menu
+                    mobileDropdowns.forEach(dropdown => {
+                        dropdown.classList.remove('active');
+                    });
+                }
+            });
+            
+            // Mobile dropdown toggle - ONLY the + button toggles dropdown
+            document.querySelectorAll('.mobile-dropdown-toggle').forEach(toggle => {
+                toggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const dropdown = this.closest('.mobile-dropdown');
+                    
+                    // Close other dropdowns
+                    mobileDropdowns.forEach(other => {
+                        if (other !== dropdown) {
+                            other.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle current dropdown
+                    dropdown.classList.toggle('active');
+                });
+            });
+            
+            // All links work normally - no prevention of default
+            // This includes mobile-dropdown-link, mobile-menu-link, and dropdown content links
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(e) {
+                if (window.innerWidth < 1024) {
+                    if (!e.target.closest('#mobile-menu') && !e.target.closest('#mobile-menu-toggle')) {
+                        mobileMenu.classList.remove('open');
+                        const icon = mobileMenuToggle.querySelector('i');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                        
+                        // Close all dropdowns
+                        mobileDropdowns.forEach(dropdown => {
+                            dropdown.classList.remove('active');
+                        });
+                    }
+                }
+            });
+            
+            // Handle window resize
+            window.addEventListener('resize', function() {
+                if (window.innerWidth >= 1024) {
+                    mobileMenu.classList.remove('open');
+                    const icon = mobileMenuToggle.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                    
+                    mobileDropdowns.forEach(dropdown => {
+                        dropdown.classList.remove('active');
+                    });
+                }
+            });
+        });
+    </script>
+    <!-- Placeholder for any additional content to show sticky effect (optional) -->
+    <div class="h-screen bg-color p-8">
+        <h1 class="text-4xl font-bold">Scroll down to see sticky header</h1>
+        <p class="mt-4 text-lg">The header stays fixed at the top with the same background.</p>
+    </div>
+</body>
+</html>
